@@ -3,9 +3,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
-using System.Xml.Schema;
 using OpenAC.Net.DFe.Core;
-using OpenAC.Net.DFe.Core.Serializer;
 using OpenAC.Net.NFSe.Commom.Types;
 using OpenAC.Net.NFSe.Configuracao;
 using OpenAC.Net.NFSe.Nota;
@@ -90,6 +88,18 @@ public class TestProviderISSSaoPaulo
         Assert.Equal("000000002050000", cadeia.Substring(40, 15));
         Assert.Equal("000000000500000", cadeia.Substring(55, 15));
         Assert.Equal("02658", cadeia.Substring(70, 5));
+    }
+
+    [Theory]
+    [InlineData("31000000", "9", "31000000000000000009")]
+    [InlineData("000031000000", "9", "31000000000000000009")]
+    [InlineData("3100000", "123", "03100000000000000123")]
+    public void CadeiaCancelamentoTemVintePosicoesEmTodosOsLayouts(string inscricao, string numero, string esperado)
+    {
+        var cadeia = ISSSaoPauloLayout2.MontarCadeiaCancelamento(inscricao, numero);
+
+        Assert.Equal(esperado, cadeia);
+        Assert.Equal(20, cadeia.Length);
     }
 
     [Fact]
